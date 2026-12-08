@@ -1224,7 +1224,7 @@ async function deleteRecord(id){
  if(error){setMessage('ลบไม่สำเร็จ: '+error.message+' (อาจยังไม่มีสิทธิ์ DELETE ใน RLS)');return;}
  setMessage('ลบรายงานแล้ว');await loadReports();if(currentProvince)showProvince(currentProvince);else goThailand();
 }
-function clearForm(){document.getElementById('provinceInput').value='';populateDistrictSelect();populateSubdistrictSelect();document.getElementById('subdistrictInput').value='';document.getElementById('dateInput').value='';document.getElementById('latitudeInput').value='';document.getElementById('longitudeInput').value='';document.getElementById('detailInput').value='';setMessage('');}
+function clearForm(){const ids=['provinceInput','subdistrictInput','dateInput','latitudeInput','longitudeInput','detailInput'];ids.forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});if(document.getElementById('provinceInput')){populateDistrictSelect();populateSubdistrictSelect();}setMessage('');}
 function refresh(){
   const yearFilter=historicalYear==='all'?'all':String(historicalYear);
   const currentFiltered=yearFilter==='all'?records:records.filter(r=>String((r.date||'').slice(0,4))===yearFilter);
